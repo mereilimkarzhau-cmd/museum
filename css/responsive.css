@@ -1,0 +1,86 @@
+/* ==========================================================================
+   ARTVERSE — final responsive polish (tablet, phone, touch, print)
+   ========================================================================== */
+
+/* Large screens: a little more breathing room */
+@media (min-width: 1600px) {
+  :root { --container: 1380px; }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+}
+
+/* Tablets */
+@media (max-width: 1100px) {
+  .site-header__inner { gap: 1rem; }
+  .nav__link { padding: .5rem .6rem; font-size: .86rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 960px) {
+  :root { --header-h: 66px; }
+  .nav__link { font-size: 1.9rem; padding: .7rem .4rem; }
+  .hall-toolbar__inner { flex-wrap: wrap; }
+  .hall-toolbar__inner .search { flex: 1 1 100%; }
+  .hall-toolbar__inner .select { flex: 1 1 100%; }
+  .hall-toolbar__inner .select select { width: 100%; }
+  .section-head { align-items: flex-start; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .container { width: min(100% - 1.6rem, var(--container)); }
+  .section { padding-block: 3.2rem; }
+  .card-grid { grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .art-card__body { padding: .9rem .9rem 1rem; }
+  .art-card__title { font-size: 1.2rem; }
+  .art-card__desc { display: none; }
+  .art-card__meta .tag { display: none; }
+  .art-card__actions .btn { width: 100%; padding-inline: .6rem; }
+  .art-card__fav { width: 34px; height: 34px; top: .5rem; right: .5rem; }
+  .artist-grid { grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .artist-tile__body { padding: .9rem; }
+  .artist-tile__body h3 { font-size: 1.25rem; }
+  .artist-tile__body .muted { font-size: .8rem; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; margin-inline: -.8rem; padding-inline: .8rem; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters .chip, .filters__label { flex: none; }
+  .hero__content { padding-block: 2.5rem 6rem; }
+  .story-block { padding: 1.6rem 1.3rem; }
+  .story-block h2 { font-size: 1.6rem; }
+  .panel { padding: 1rem; }
+  .panel__head h2 { font-size: 1.4rem; }
+  .mine__num { display: none; }
+  .wall__room { gap: 2.4rem 1.2rem; }
+  .wall__item { width: calc(50% - .8rem); }
+  .wall__frame { border-width: 7px; outline-offset: -11px; }
+  .about__stats .stat { padding: 1.4rem 1.1rem; }
+  .toast-root { bottom: 1rem; }
+}
+
+@media (max-width: 380px) {
+  .card-grid, .artist-grid { grid-template-columns: 1fr; }
+  .art-card__desc { display: -webkit-box; }
+  .wall__item { width: 100%; max-width: 240px; }
+}
+
+/* Touch devices: show the hover affordances that a finger cannot trigger */
+@media (hover: none) {
+  .art-card:hover { transform: none; }
+  .art-card__hover-label { display: none; }
+  .art-card__media::before { opacity: .6; }
+  .expo-card__arrow { background: var(--gold); color: #1a1408; }
+  .zoom__hint { display: none; }
+}
+
+/* Landscape phones: keep the hero readable */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 560px; }
+  .zoom__stage { height: 80vh; }
+}
+
+/* Print: a clean label of the current page */
+@media print {
+  .site-header, .site-footer, .toast-root, .zoom__controls, .guide, .artwork__actions, .hero__scroll, .marquee { display: none !important; }
+  body { background: #fff; color: #000; }
+  .reveal { opacity: 1; transform: none; }
+}
