@@ -28,10 +28,20 @@ const EXHIBITIONS = [
     href: '#/hall/painting?artist=hokusai',
     hall: 'Зал №1',
   },
+  {
+    title: 'Алгоритмы мечты',
+    dates: 'Постоянная экспозиция',
+    text: 'Генеративное искусство резидентов ARTVERSE Lab: частицы, рекурсия и цифровой сюрреализм.',
+    cover: 'flow-field',
+    href: '#/hall/digital?cat=Generative%20Art',
+    hall: 'Зал №2',
+  },
 ];
 
 const POPULAR = [
   'mona-lisa', 'starry-night', 'pearl-earring', 'the-kiss', 'great-wave', 'the-scream',
+  'crystal-spheres',
+  'neon-tide',
 ];
 
 const ARTISTS_OF_MONTH = ['van-gogh', 'vermeer', 'klimt', 'hokusai'];

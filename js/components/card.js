@@ -1,5 +1,6 @@
 import { esc, icon, imgTag } from '../utils.js';
 import { artistName } from '../data/index.js';
+import { CATEGORY_RU } from '../data/index.js';
 
 export function artCard(art, { index = 0, eager = false } = {}) {
   return `
@@ -11,7 +12,7 @@ export function artCard(art, { index = 0, eager = false } = {}) {
       <div class="art-card__body">
         <div class="art-card__meta">
           <span>${esc(art.year)}</span>
-          <span class="tag">Живопись</span>
+          ${art.category ? `<span class="tag" title="${esc(CATEGORY_RU[art.category] || '')}">${esc(art.category)}</span>` : `<span class="tag">Живопись</span>`}
         </div>
         <h3 class="art-card__title">${esc(art.title)}</h3>
         <a class="art-card__artist" href="#/artist/${esc(art.artistId)}">${esc(artistName(art.artistId))}</a>

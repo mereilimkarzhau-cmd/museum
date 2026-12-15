@@ -16,6 +16,7 @@ export function renderFooter(root) {
           <ul class="footer-links">
             <li><a href="#/">Главная</a></li>
             <li><a href="#/hall/painting">Зал №1 — Живопись</a></li>
+            <li><a href="#/hall/digital">Зал №2 — Цифровое искусство</a></li>
           </ul>
         </div>
         <div>

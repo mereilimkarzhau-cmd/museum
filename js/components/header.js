@@ -3,6 +3,7 @@ import { $, $$, icon, refreshIcons } from '../utils.js';
 const NAV = [
   { href: '#/', label: 'Главная', match: (p) => p === '/' },
   { href: '#/hall/painting', label: 'Зал живописи', match: (p) => p === '/hall/painting' },
+  { href: '#/hall/digital', label: 'Цифровое искусство', match: (p) => p === '/hall/digital' },
 ];
 
 export function renderHeader(root) {
