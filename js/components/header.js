@@ -1,10 +1,13 @@
 import { $, $$, icon, refreshIcons } from '../utils.js';
+import { toggleTheme } from '../services/theme.js';
+import { getCollection } from '../services/collection.js';
 
 const NAV = [
   { href: '#/', label: 'Главная', match: (p) => p === '/' },
   { href: '#/hall/painting', label: 'Зал живописи', match: (p) => p === '/hall/painting' },
   { href: '#/hall/digital', label: 'Цифровое искусство', match: (p) => p === '/hall/digital' },
   { href: '#/artists', label: 'Художники', match: (p) => p.startsWith('/artist') },
+  { href: '#/builder', label: 'Моя выставка', match: (p) => p === '/builder', badge: true },
 ];
 
 export function renderHeader(root) {
@@ -22,6 +25,9 @@ export function renderHeader(root) {
           </ul>
         </nav>
         <div class="header-actions">
+          <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
+            ${icon('moon', 'icon-moon')}${icon('sun', 'icon-sun')}
+          </button>
           <button class="icon-btn burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
             ${icon('menu')}
           </button>
@@ -48,7 +54,14 @@ export function renderHeader(root) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', () => { if (window.innerWidth > 960) setMenu(false); });
 
+  $('#theme-toggle', root).addEventListener('click', toggleTheme);
 
+  const syncCount = () => {
+    const n = getCollection().items.length;
+    $$('[data-collection-count]', root).forEach((b) => { b.textContent = n; b.dataset.count = n; });
+  };
+  window.addEventListener('collection:change', syncCount);
+  syncCount();
 }
 
 export function updateActiveNav(path) {

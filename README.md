@@ -8,6 +8,7 @@
 - Hash-маршрутизация (`#/hall/painting`, `#/artwork/mona-lisa`) — корректно работает на GitHub Pages
 - [Lucide Icons](https://lucide.dev) (UMD-сборка в `assets/vendor`)
 - CSS-анимации и IntersectionObserver для появления элементов
+- localStorage — тема оформления и пользовательская коллекция
 - Web Speech API — аудиогид
 
 ## Структура

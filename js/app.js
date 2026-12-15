@@ -4,10 +4,14 @@ import { routes, notFound } from './routes.js';
 import { $, refreshIcons, observeReveal, installImageFallback } from './utils.js';
 import { renderHeader, updateActiveNav } from './components/header.js';
 import { renderFooter } from './components/footer.js';
+import { initTheme } from './services/theme.js';
+import { initCollectionUI } from './services/collection-ui.js';
 import { stopAudioGuide } from './services/audio-guide.js';
 
 const app = $('#app');
 
+initTheme();
+initCollectionUI();
 installImageFallback();
 renderHeader($('#header-root'));
 renderFooter($('#footer-root'));

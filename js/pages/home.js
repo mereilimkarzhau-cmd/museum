@@ -190,6 +190,7 @@ export default {
       popular(),
       artistsMonth(),
       about(),
+      builderCta(),
     ].join('');
   },
   mount(root) {

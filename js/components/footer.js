@@ -18,6 +18,7 @@ export function renderFooter(root) {
             <li><a href="#/hall/painting">Зал №1 — Живопись</a></li>
             <li><a href="#/hall/digital">Зал №2 — Цифровое искусство</a></li>
             <li><a href="#/artists">Художники</a></li>
+            <li><a href="#/builder">Моя выставка</a></li>
           </ul>
         </div>
         <div>
