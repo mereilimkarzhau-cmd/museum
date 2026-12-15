@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARTVERSE — Interactive Art Museum</title>
+  <meta name="description" content="ARTVERSE — интерактивный онлайн-музей искусства: виртуальные залы живописи и цифрового искусства, аудиогид и конструктор собственной выставки.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к содержимому</a>
+  <div id="header-root"></div>
+  <main id="app" class="page" tabindex="-1" aria-live="polite">
+    <div class="page-loader">ARTVERSE</div>
+  </main>
+  <div id="footer-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <noscript><p class="noscript">Для работы музея включите JavaScript.</p></noscript>
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
