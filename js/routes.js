@@ -2,12 +2,17 @@
 import home from './pages/home.js';
 import paintingHall from './pages/painting-hall.js';
 import digitalHall from './pages/digital-hall.js';
+import artwork from './pages/artwork.js';
+import artist from './pages/artist.js';
 import notFound from './pages/not-found.js';
 
 export const routes = [
   { pattern: /^\/$/, page: home },
   { pattern: /^\/hall\/painting$/, page: paintingHall },
   { pattern: /^\/hall\/digital$/, page: digitalHall },
+  { pattern: /^\/artwork\/([\w-]+)$/, keys: ['id'], page: artwork },
+  { pattern: /^\/artists$/, page: artist },
+  { pattern: /^\/artist\/([\w-]+)$/, keys: ['id'], page: artist },
 ];
 
 export { notFound };

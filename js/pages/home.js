@@ -119,6 +119,7 @@ const artistsMonth = () => `
     <div class="container">
       <div class="section-head reveal">
         <div><span class="eyebrow">Декабрь</span><h2>Художники месяца</h2></div>
+        <a class="link-arrow" href="#/artists">Все художники ${icon('arrow-right')}</a>
       </div>
       <div class="artist-grid">
         ${ARTISTS_OF_MONTH.map(getArtist).map((a, i) => {

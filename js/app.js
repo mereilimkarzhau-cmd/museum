@@ -4,6 +4,7 @@ import { routes, notFound } from './routes.js';
 import { $, refreshIcons, observeReveal, installImageFallback } from './utils.js';
 import { renderHeader, updateActiveNav } from './components/header.js';
 import { renderFooter } from './components/footer.js';
+import { stopAudioGuide } from './services/audio-guide.js';
 
 const app = $('#app');
 
@@ -14,6 +15,7 @@ renderFooter($('#footer-root'));
 const router = createRouter(routes, {
   notFound,
   async onRender(page, ctx, { samePath }) {
+    stopAudioGuide();
     document.body.classList.remove('nav-open');
     app.innerHTML = page.render(ctx);
     app.classList.remove('page-enter');
