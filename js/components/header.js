@@ -2,6 +2,7 @@ import { $, $$, icon, refreshIcons } from '../utils.js';
 
 const NAV = [
   { href: '#/', label: 'Главная', match: (p) => p === '/' },
+  { href: '#/hall/painting', label: 'Зал живописи', match: (p) => p === '/hall/painting' },
 ];
 
 export function renderHeader(root) {

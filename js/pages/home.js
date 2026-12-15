@@ -47,7 +47,7 @@ const hero = () => {
       <h1 class="hero__title"><span>Искусство,</span> <span>которое <em class="serif">оживает</em></span></h1>
       <p class="lead hero__lead">Пройдите по залам классической живописи и цифрового искусства, рассмотрите мазки вблизи, послушайте аудиогид и соберите собственную выставку — прямо в браузере, в любое время.</p>
       <div class="hero__actions">
-        <a class="btn btn--gold" href="#/" data-scroll-to="popular">${icon('landmark')} Посетить музей</a>
+        <a class="btn btn--gold" href="#/hall/painting">${icon('landmark')} Посетить музей</a>
         <a class="btn" href="#/" data-scroll-to="exhibitions">${icon('calendar')} Текущие выставки</a>
       </div>
     </div>
@@ -96,6 +96,7 @@ const popular = () => `
     <div class="container">
       <div class="section-head reveal">
         <div><span class="eyebrow">Выбор посетителей</span><h2>Популярные экспонаты</h2></div>
+        <a class="link-arrow" href="#/hall/painting">Все экспонаты ${icon('arrow-right')}</a>
       </div>
       <div class="card-grid">
         ${POPULAR.map(getArtwork).filter(Boolean).map((art, i) => artCard(art, { index: i })).join('')}
