@@ -2,10 +2,14 @@
 import { createRouter } from './router.js';
 import { routes, notFound } from './routes.js';
 import { $, refreshIcons, observeReveal, installImageFallback } from './utils.js';
+import { renderHeader, updateActiveNav } from './components/header.js';
+import { renderFooter } from './components/footer.js';
 
 const app = $('#app');
 
 installImageFallback();
+renderHeader($('#header-root'));
+renderFooter($('#footer-root'));
 
 const router = createRouter(routes, {
   notFound,
@@ -16,6 +20,7 @@ const router = createRouter(routes, {
     void app.offsetWidth; // restart the enter animation
     app.classList.add('page-enter');
     document.title = (typeof page.title === 'function' ? page.title(ctx) : page.title) || 'ARTVERSE — Interactive Art Museum';
+    updateActiveNav(ctx.path);
     if (!samePath) window.scrollTo({ top: 0, behavior: 'instant' });
     refreshIcons();
     const cleanup = page.mount ? page.mount(app, ctx) : null;
