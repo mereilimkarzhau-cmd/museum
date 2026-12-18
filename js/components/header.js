@@ -7,6 +7,7 @@ const NAV = [
   { href: '#/hall/painting', label: 'Зал живописи', match: (p) => p === '/hall/painting' },
   { href: '#/hall/digital', label: 'Цифровое искусство', match: (p) => p === '/hall/digital' },
   { href: '#/artists', label: 'Художники', match: (p) => p.startsWith('/artist') },
+  { href: '#/quiz', label: 'Викторина', match: (p) => p === '/quiz' },
   { href: '#/builder', label: 'Моя выставка', match: (p) => p === '/builder', badge: true },
 ];
 

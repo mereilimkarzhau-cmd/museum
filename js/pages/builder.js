@@ -13,7 +13,7 @@ const HALLS = [
 
 const countLabel = (n) => `${n} ${plural(n, ['произведение', 'произведения', 'произведений'])}`;
 
-function wallMarkup(state) {
+export function wallMarkup(state) {
   const works = state.items.map(getArtwork).filter(Boolean);
   if (!works.length) return '';
   const date = new Date(state.updatedAt || Date.now()).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -78,6 +78,8 @@ export default {
           <ol class="mine" id="mine"></ol>
           <div class="panel__actions">
             <button type="button" class="btn btn--gold" id="create-expo">${icon('wand-sparkles')} Создать мою выставку</button>
+            <button type="button" class="btn" id="share-expo">${icon('share-2')} Поделиться</button>
+            <a class="btn" id="tour-expo" href="#/tour">${icon('headphones')} Экскурсия</a>
             <button type="button" class="btn" id="clear-expo">${icon('trash-2')} Очистить</button>
           </div>
         </div>
@@ -119,6 +121,7 @@ export default {
       const state = getCollection();
       $('#mine-count', root).textContent = countLabel(state.items.length);
       $('#create-expo', root).disabled = state.items.length === 0;
+      $('#share-expo', root).disabled = state.items.length === 0;
       const clearBtn = $('#clear-expo', root);
       clearBtn.disabled = state.items.length === 0;
       clearBtn.dataset.confirm = '';
@@ -179,6 +182,19 @@ export default {
         markCreated(true);
         toast('Выставка создана и сохранена', 'sparkles');
         requestAnimationFrame(() => wall.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        return;
+      }
+      if (t.closest('#share-expo')) {
+        const state = getCollection();
+        const q = new URLSearchParams({ t: state.title || 'Моя выставка', w: state.items.join(',') });
+        const url = `${location.origin}${location.pathname}#/expo?${q}`;
+        if (navigator.share) {
+          navigator.share({ title: state.title, url }).catch(() => {});
+        } else {
+          navigator.clipboard.writeText(url)
+            .then(() => toast('Ссылка на выставку скопирована', 'link'))
+            .catch(() => prompt('Скопируйте ссылку:', url));
+        }
         return;
       }
       const clearBtn = t.closest('#clear-expo');
