@@ -1,0 +1,33 @@
+/* Викторина, общая ссылка на выставку и аудиоэкскурсия */
+.expo-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
+
+.quiz { padding-block: 1rem 4rem; }
+.quiz__bar { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; margin-bottom: 1rem; }
+.quiz__bar span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .4s var(--ease-out); }
+.quiz__meta { margin-bottom: 1.2rem; }
+.quiz__card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.quiz__img { border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-2); }
+.quiz__img img { width: 100%; max-height: 70vh; object-fit: contain; }
+.quiz__side h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.2rem; }
+.quiz__options { display: grid; gap: .6rem; }
+.quiz__opt { justify-content: flex-start; width: 100%; }
+.quiz__opt:disabled { opacity: 1; cursor: default; }
+.quiz__opt.is-right { --btn-bd: #3fae6a; --btn-fg: #2f8f55; --btn-bg: rgba(63,174,106,.12); }
+.quiz__opt.is-wrong { --btn-bd: #d9534f; --btn-fg: #c9403b; --btn-bg: rgba(217,83,79,.12); }
+.quiz__feedback { margin-top: 1.4rem; display: grid; gap: .5rem; }
+.quiz__feedback .expo-actions { justify-content: flex-start; margin-top: .8rem; }
+.quiz__result { text-align: center; padding-block: 3rem; }
+
+.tour { padding-block: 2rem 4rem; }
+.tour__head { text-align: center; margin-bottom: 1.6rem; }
+.tour__head h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.tour__stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; align-items: center; min-height: 50vh; animation: pageEnter .6s var(--ease-out) both; }
+.tour__img { border-radius: var(--radius-lg); overflow: hidden; }
+.tour__img img { width: 100%; max-height: 68vh; object-fit: contain; }
+.tour__label { display: grid; gap: .5rem; }
+.tour__label h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.tour__controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 2rem 0 1rem; }
+
+@media (max-width: 760px) {
+  .quiz__card, .tour__stage { grid-template-columns: 1fr; }
+}
